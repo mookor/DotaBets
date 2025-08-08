@@ -46,7 +46,7 @@ def objective_function(trial, predictions_dict, y_true, metric='roc_auc'):
         raise ValueError(f"Unknown metric: {metric}")
 
 
-def find_optimal_weights(predictions_dict, y_true, metric='roc_auc', n_trials=100):
+def find_optimal_weights(predictions_dict, y_true, metric='roc_auc', n_trials=1000):
     """
     Находит оптимальные веса для ансамбля с помощью Optuna
     """

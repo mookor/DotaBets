@@ -2,8 +2,6 @@
 from ML.models import BaseModel
 from ML.models import (
     OnlyTeamBinaryRFModel, OnlyHeroesBinaryRFModel, THPBinaryRFModel,
-    OnlyTeamBinaryAutoMLModel, OnlyHeroesBinaryAutoMLModel, THPBinaryAutoMLModel,
-    OnlyTeamBinaryFLAMLModel, OnlyTeamBinaryOptunaModel, OnlyTeamBinaryPyCaretModel
 )
 
 def compare_all_models(time_limit=1, n_trials=50):
@@ -52,42 +50,6 @@ def compare_all_models(time_limit=1, n_trials=50):
         except Exception as e:
             print(f"Ошибка с {name}: {e}")
             results[name] = None
-    
-    # AutoML модели
-    # automl_models = [
-    #     # ("OnlyTeamBinaryFLAMLModel", OnlyTeamBinaryFLAMLModel, {"time_limit": time_limit}),
-    #     # ("OnlyTeamBinaryOptunaModel", OnlyTeamBinaryOptunaModel, {"n_trials": n_trials}),
-    #     # ("OnlyTeamBinaryPyCaretModel", OnlyTeamBinaryPyCaretModel, {}),
-    #     # ("THPBinaryAutoMLModel", THPBinaryAutoMLModel, {"automl_type": "flaml", "time_limit": time_limit}),
-    #     # ("OnlyHeroesBinaryAutoMLModel", OnlyHeroesBinaryAutoMLModel, {"automl_type": "flaml", "time_limit": time_limit}),
-    #     # ("OnlyTeamBinaryAutoMLModel", OnlyTeamBinaryAutoMLModel, {"automl_type": "flaml", "time_limit": time_limit})
-    # ]
-    
-    # print("\n=== Тестирование AutoML моделей ===")
-    # for name, model_class, params in automl_models:
-    #     try:
-    #         print(f"Тестирование {name}...")
-    #         model = model_class(**params)
-    #         test_score, train_score = model.train()
-    #         results[name] = {
-    #             "test_score": test_score,
-    #             "train_score": train_score,
-    #             "overfitting": train_score - test_score,
-    #             "type": "AutoML"
-    #         }
-    #         print(f"{name}: test={test_score:.4f}, train={train_score:.4f}")
-            
-    #         # Сохранение модели
-    #         try:
-    #             model.save_model(f'ML/saved_models/{name}_COMPARISON.pkl')
-    #             print(f"  Модель сохранена: ML/saved_models/{name}_COMPARISON.pkl")
-    #         except Exception as save_error:
-    #             print(f"  Ошибка сохранения {name}: {save_error}")
-            
-    #         del model
-    #     except Exception as e:
-    #         print(f"Ошибка с {name}: {e}")
-    #         results[name] = None
     
     return results
 
@@ -177,12 +139,6 @@ if __name__ == '__main__':
                 "THPBinaryRFModel": THPBinaryRFModel,
                 "OnlyHeroesBinaryRFModel": OnlyHeroesBinaryRFModel,
                 "OnlyTeamBinaryRFModel": OnlyTeamBinaryRFModel,
-                "OnlyTeamBinaryFLAMLModel": OnlyTeamBinaryFLAMLModel,
-                "OnlyTeamBinaryOptunaModel": OnlyTeamBinaryOptunaModel,
-                "OnlyTeamBinaryPyCaretModel": OnlyTeamBinaryPyCaretModel,
-                "THPBinaryAutoMLModel": THPBinaryAutoMLModel,
-                "OnlyHeroesBinaryAutoMLModel": OnlyHeroesBinaryAutoMLModel,
-                "OnlyTeamBinaryAutoMLModel": OnlyTeamBinaryAutoMLModel
             }
             
             if best_model_name in model_classes:

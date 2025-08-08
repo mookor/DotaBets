@@ -30,7 +30,7 @@ class Parser:
 
 
     def parse_teams(self):
-        db = TeamsDatabase("teams2.db")
+        db = TeamsDatabase("teams.db")
 
         teams = self.get_teams()
         now = datetime.now()
@@ -43,7 +43,7 @@ class Parser:
         db.close()
 
     def parse_matches(self):
-        db = TeamsDatabase("teams2.db")
+        db = TeamsDatabase("teams.db")
         teams = db.get_all_teams()
         teams_ids = [team.team_id for team in teams]
         teams_names = [team.name for team in teams]
